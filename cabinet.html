@@ -52,7 +52,7 @@
 <script src="js/brand.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const { esc, fmtDate, safeUrl, ytEmbed } = K;
+const { esc, safeUrl, ytEmbed } = K;
 $("out").onclick = async () => { await API.signOut(); location.href = "login.html"; };
 
 const PROMPTS = [
@@ -97,7 +97,6 @@ function gate(icon, title, text, extra) {
   $("next").innerHTML = groupCard;
   if (next) $("next").innerHTML = groupCard + `<div class="next">
       <div><div class="muted small">Кийинки түз эфир</div><h2 style="margin:4px 0">${next.n}. ${esc(next.title)}</h2>
-      <div class="muted">${fmtDate(next.starts_at)}</div>
       <div class="muted small" style="margin-top:8px">Сабак WhatsApp тобунда видео чалуу аркылуу өтөт. Убагы келгенде топто «Кошулуу» баскычын басыңыз.</div></div>
       ${joinUrl(next) ? `<a class="btn" href="${esc(joinUrl(next))}" target="_blank" rel="noopener">WhatsApp тобун ачуу</a>` : `<span class="muted">Шилтеме кийин коюлат</span>`}
     </div>`;
@@ -107,7 +106,7 @@ function gate(icon, title, text, extra) {
     const yt = ytEmbed(l.video_url);
     return `<details class="lesson"><summary>
         <div class="num">${l.n}</div>
-        <div style="flex:1"><b>${esc(l.title)}</b><div class="meta">${fmtDate(l.starts_at)}</div></div>
+        <div style="flex:1"><b>${esc(l.title)}</b></div>
         ${l.video_url ? `<span class="badge ok">Жазуу бар</span>` : ``}
         ${done ? `<span class="badge ok">Тапшырылды</span>` : ``}
       </summary><div class="body">
